@@ -11,6 +11,11 @@ public class MenuItem {
     private final Integer targetSeconds;
 
     public MenuItem(Long menuId, Long menuItemId, Long exerciseId, Integer targetReps, Double targetWeight, int targetSets, Integer targetRir, Integer targetSeconds){
+
+        if (targetReps==null && targetRir==null && targetSeconds==null){
+            throw new IllegalArgumentException("回数・RIR・秒数のいずれかの設定が必要です");
+        }
+
         this.menuId = menuId;
         this.menuItemId = menuItemId;
         this.exerciseId = exerciseId;
@@ -19,10 +24,6 @@ public class MenuItem {
         this.targetSets = targetSets;
         this.targetRir = targetRir;
         this.targetSeconds = targetSeconds;
-
-        if (targetReps==null && targetRir==null && targetSeconds==null){
-            throw new IllegalArgumentException("回数・RIR・秒数のいずれかの設定が必要です");
-        }
     }
 
     public Long getMenuId() {

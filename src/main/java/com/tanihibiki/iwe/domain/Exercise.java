@@ -1,9 +1,9 @@
 package com.tanihibiki.iwe.domain;
 
 public class Exercise {
-    private Long exerciseId;
-    private String exerciseName;
-    private String bodyPart;
+    private final Long exerciseId;
+    private final String exerciseName;
+    private final String bodyPart;
 
     public Exercise(Long exerciseId, String exerciseName, String bodyPart){
         this.exerciseName = exerciseName;
